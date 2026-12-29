@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 03 SQL/NoSQL y DAG ETL — esto es un título y aquí se pone (Constructor dinámico de consultas SQL y MongoDB y simulador de grafo DAG ETL con ordenamiento topológico)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>03 · Constructor SQL/NoSQL &amp; Simulador DAG ETL</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="card mb-2">
+      <h2>Constructor Dual SQL / NoSQL (MongoDB Aggregation)</h2>
+      <div class="controls-bar">
+        <div class="field"><label for="q-table">Tabla / Colección</label>
+          <select id="q-table"><option>ventas_gold</option><option>pacientes_cohorte</option><option>eventos_iot</option></select>
+        </div>
+        <div class="field"><label for="q-group">Agrupar por</label>
+          <select id="q-group"><option>region</option><option>segmento</option><option>mes</option></select>
+        </div>
+        <div class="field"><label for="q-agg">Agregación</label>
+          <select id="q-agg"><option value="AVG">AVG(monto)</option><option value="SUM">SUM(monto)</option><option value="COUNT">COUNT(*)</option></select>
+        </div>
+        <div class="field"><label for="q-min">Filtro mínimo (&gt;)</label>
+          <input id="q-min" type="number" value="1000">
+        </div>
+        <div class="field"><label for="q-limit">LIMIT</label>
+          <input id="q-limit" type="number" min="1" max="500" value="25">
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div><h3>SQL (PostgreSQL / BigQuery / Trino)</h3><pre id="sql-out"></pre></div>
+        <div><h3>NoSQL (MongoDB Pipeline JSON)</h3><pre id="nosql-out"></pre></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="btn-row" style="justify-content:space-between;">
+        <h2>Simulador de Grafo DAG ETL (Algoritmo de Kahn — Orden Topológico)</h2>
+        <button type="button" class="btn btn--primary" id="btn-run-dag">Ejecutar Pipeline ETL</button>
+      </div>
+      <div class="dag-stage mt-2" id="dag-host"></div>
+      <pre id="dag-log" class="mt-2" style="min-height:110px;"></pre>
+    </section>
+  </div>
+  <script type="module" src="../js/apps/03_etl_sql_nosql.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 11 Sector Público — esto es un título y aquí se pone (Pirámide poblacional demográfica y mapa coroplético interactivo por cuantiles en SVG/Canvas)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>11 · Sector Público &amp; Demografía: Pirámide Poblacional &amp; Coropleta</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="field"><label for="pub-year">Escenario Censal</label>
+        <select id="pub-year"><option value="2020">Censo 2020 (Joven)</option><option value="2035">Proyección 2035 (Transición)</option><option value="2050">Proyección 2050 (Envejecimiento)</option></select>
+      </div>
+      <div class="muted" id="pub-hover">Pasa el cursor sobre una región del mapa coroplético.</div>
+    </section>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h3>Pirámide Poblacional (Canvas 2D HiDPI)</h3>
+        <canvas id="pyr-canvas" class="canvas-box" height="290"></canvas>
+      </section>
+      <section class="card">
+        <h3>Mapa Coroplético Regional (SVG por 5 Cuantiles)</h3>
+        <svg id="choro-svg" viewBox="0 0 420 260" style="width:100%;height:auto;" role="img" aria-label="Mapa coroplético regional"></svg>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/apps/11_publico_demografia.js"></script>
+</body>
+</html>

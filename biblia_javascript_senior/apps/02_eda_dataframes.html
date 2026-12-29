@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 02 EDA y DataFrames — esto es un título y aquí se pone (Explorador interactivo de datos con filtros, ordenamiento, percentiles, detección de outliers e histogramas en Canvas)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>02 · Explorador EDA &amp; DataFrames Interactivos</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="field"><label for="eda-region">Región</label>
+        <select id="eda-region"><option value="ALL">Todas</option><option>CDMX</option><option>NL</option><option>JAL</option><option>QRO</option></select>
+      </div>
+      <div class="field"><label for="eda-col">Variable Numérica</label>
+        <select id="eda-col"><option value="ingreso">ingreso</option><option value="edad">edad</option><option value="score">score</option></select>
+      </div>
+      <div class="field"><label for="eda-method">Método Outliers</label>
+        <select id="eda-method"><option value="iqr">IQR (1.5×)</option><option value="zscore">Z-Score (|z| &gt; 2.5)</option></select>
+      </div>
+      <div class="field"><label for="eda-search">Buscar ID</label>
+        <input id="eda-search" placeholder="ej. 104">
+      </div>
+      <button type="button" class="btn btn--primary" id="eda-export">Exportar Filtrado CSV</button>
+    </section>
+
+    <div class="grid grid-4 mb-2" id="eda-kpis"></div>
+
+    <div class="grid grid-2 mb-2">
+      <section class="card">
+        <h3>Histograma en Canvas 2D HiDPI (con marca de outliers)</h3>
+        <canvas id="eda-hist" class="canvas-box" height="240"></canvas>
+      </section>
+      <section class="card">
+        <h3>Resumen por Percentiles</h3>
+        <pre id="eda-percentiles"></pre>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>DataFrame (clic en encabezado para ordenar)</h3>
+      <div class="table-wrap" style="max-height:320px;">
+        <table class="data-table" id="eda-table">
+          <thead>
+            <tr>
+              <th data-sort="id">id ↕</th>
+              <th data-sort="region">region ↕</th>
+              <th data-sort="edad" class="num">edad ↕</th>
+              <th data-sort="ingreso" class="num">ingreso ↕</th>
+              <th data-sort="score" class="num">score ↕</th>
+              <th>outlier</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="../js/apps/02_eda_dataframes.js"></script>
+</body>
+</html>

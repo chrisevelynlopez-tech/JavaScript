@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 07 Simulador Matemático — esto es un título y aquí se pone (Transformaciones lineales 2D/3D, descenso de gradiente paso a paso, método de Newton-Raphson y Runge-Kutta RK4)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>07 · Simulador Matemático 2D/3D, Gradiente, Newton-Raphson &amp; RK4</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <div class="grid grid-2 mb-2">
+      <section class="card">
+        <h2>Transformación Lineal 2D (Matriz A·v)</h2>
+        <div class="controls-bar">
+          <div class="field"><label>a₁₁ <span id="m-a-v">1.2</span></label><input id="m-a" type="range" min="-2" max="2" step="0.1" value="1.2"></div>
+          <div class="field"><label>a₁₂ <span id="m-b-v">0.4</span></label><input id="m-b" type="range" min="-2" max="2" step="0.1" value="0.4"></div>
+          <div class="field"><label>a₂₁ <span id="m-c-v">-0.3</span></label><input id="m-c" type="range" min="-2" max="2" step="0.1" value="-0.3"></div>
+          <div class="field"><label>a₂₂ <span id="m-d-v">1.0</span></label><input id="m-d" type="range" min="-2" max="2" step="0.1" value="1.0"></div>
+        </div>
+        <canvas id="lin-canvas" class="canvas-box" height="240"></canvas>
+        <p class="muted mt-1" id="lin-det"></p>
+      </section>
+
+      <section class="card">
+        <h2>Descenso de Gradiente Paso a Paso: f(x) = x² + 0.5·sin(2x)</h2>
+        <div class="controls-bar">
+          <div class="field"><label>Learning Rate η: <span id="gd-lr-v">0.15</span></label><input id="gd-lr" type="range" min="0.02" max="0.9" step="0.02" value="0.15"></div>
+          <button type="button" class="btn btn--primary" id="gd-step">Paso +1</button>
+          <button type="button" class="btn" id="gd-reset">Reiniciar (x₀ = 3.2)</button>
+        </div>
+        <canvas id="gd-canvas" class="canvas-box" height="240"></canvas>
+        <pre id="gd-log" class="mt-1"></pre>
+      </section>
+    </div>
+
+    <div class="grid grid-2 mb-2">
+      <section class="card">
+        <h2>Newton-Raphson: raíz de f(x) = x³ - 2x - 5</h2>
+        <div class="btn-row">
+          <label>x₀: <input id="nr-x0" type="number" value="2.5" step="0.1" style="width:90px;"></label>
+          <button type="button" class="btn btn--primary" id="btn-nr">Resolver (8 iteraciones)</button>
+        </div>
+        <pre id="nr-out" class="mt-1"></pre>
+      </section>
+      <section class="card">
+        <h2>Runge-Kutta 4 (RK4): Modelo SIR Epidémico</h2>
+        <button type="button" class="btn btn--primary" id="btn-rk4">Integrar EDO (β=0.35, γ=0.10)</button>
+        <canvas id="rk4-canvas" class="canvas-box mt-1" height="190"></canvas>
+      </section>
+    </div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Sistemas No Lineales: Mapa Logístico x<sub>n+1</sub> = r·x<sub>n</sub>(1 - x<sub>n</sub>)</h2>
+        <div class="controls-bar">
+          <div class="field"><label>Parámetro r: <span id="log-r-v">3.75</span></label><input id="log-r" type="range" min="2.4" max="4.0" step="0.01" value="3.75"></div>
+        </div>
+        <canvas id="log-canvas" class="canvas-box" height="190"></canvas>
+        <p class="muted mt-1" id="log-regime"></p>
+      </section>
+      <section class="card">
+        <h2>Investigación de Operaciones: Programación Lineal 2D</h2>
+        <p class="muted">Maximizar Z = c₁·x + c₂·y sujeto a x+y ≤ 6, 2x+y ≤ 8, x,y ≥ 0</p>
+        <div class="controls-bar">
+          <div class="field"><label>c₁: <span id="io-c1-v">40</span></label><input id="io-c1" type="range" min="10" max="100" step="5" value="40"></div>
+          <div class="field"><label>c₂: <span id="io-c2-v">30</span></label><input id="io-c2" type="range" min="10" max="100" step="5" value="30"></div>
+        </div>
+        <pre id="io-out"></pre>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/apps/07_math_simulator.js"></script>
+</body>
+</html>

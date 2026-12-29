@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Maestro JavaScript ES2026+ Senior — esto es un título y aquí se pone (Enciclopedia en 3 Tomos, Cookbook interactivo con 100k filas virtuales y 13 aplicaciones de Ingeniería en Ciencia de Datos)</title>
+  <link rel="stylesheet" href="./css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="./css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Biblia Técnica JavaScript Moderno (ES2026+)</h1>
+        <p class="muted" style="margin:0;">Portal Maestro · Ingeniería en Ciencia de Datos Senior · 100% ES Modules puros sin frameworks.</p>
+      </div>
+      <div class="theme-select">
+        <label for="theme-switcher"><strong>Temática (<code>localStorage</code>):</strong></label>
+        <select id="theme-switcher" data-theme-switcher aria-label="Selector de temática"></select>
+      </div>
+    </header>
+
+    <section class="card mb-2">
+      <h2>Pilar 1 — Enciclopedia en 3 Tomos (+ Índice Maestro)</h2>
+      <div class="btn-row mt-1">
+        <a class="btn btn--primary" href="./00_ENCICLOPEDIA_JS.md">00 · Índice Maestro &amp; Plan UNITEC</a>
+        <a class="btn" href="./01_TOMO_HISTORIA_ETIMOLOGIA_Y_MOTOR_V8.md">Tomo I · Historia, Léxico &amp; V8</a>
+        <a class="btn" href="./02_TOMO_DICCIONARIO_COMPLETO_JS.md">Tomo II · Diccionario ES2026+</a>
+        <a class="btn" href="./03_TOMO_COOKBOOK_BLOQUES_Y_UI_SENIOR.md">Tomo III · Cookbook Senior</a>
+        <a class="btn" href="./ejemplos_css_adaptados/index.html">Ejemplos HTML+CSS Adaptados con JS →</a>
+      </div>
+      <div class="btn-row mt-2" aria-label="6 Diplomados oficiales UNITEC">
+        <strong class="muted" style="font-size:0.85rem;">6 Diplomados del PDF (promedio ≥ 8.0):</strong>
+        <span class="badge" style="border-color:#9f1239;">Programación</span>
+        <span class="badge" style="border-color:#ea580c;">Gestión de Bases de Datos</span>
+        <span class="badge" style="border-color:#ca8a04;">Procesos Estadísticos</span>
+        <span class="badge" style="border-color:#0284c7;">Modelado Computacional y de Datos</span>
+        <span class="badge" style="border-color:#0d9488;">Aplicaciones para Ciencia de Datos</span>
+        <span class="badge" style="border-color:#db2777;">Aprendizaje Automático y Profundo</span>
+      </div>
+    </section>
+
+    <section class="card mb-2">
+      <h2>Pilar 2 — Las 13 Aplicaciones de Ingeniería en Ciencia de Datos Senior</h2>
+      <p class="muted">Abre con un servidor local (<code>python -m http.server 8080</code>) para habilitar ES Modules (<code>type="module"</code>).</p>
+      <div class="portal-grid mt-1">
+        <a class="app-tile" href="./apps/01_utilidades_matematicas.html"><span class="app-tile__num">App 01</span><span class="app-tile__title">Matemáticas, Vectores &amp; IEEE-754</span><span class="app-tile__desc">Kahan, Welford, producto punto, similitud coseno y error Binary64.</span></a>
+        <a class="app-tile" href="./apps/02_eda_dataframes.html"><span class="app-tile__num">App 02</span><span class="app-tile__title">EDA &amp; DataFrames Interactivos</span><span class="app-tile__desc">Filtros, ordenamiento, percentiles, outliers IQR/Z e histograma Canvas.</span></a>
+        <a class="app-tile" href="./apps/03_etl_sql_nosql.html"><span class="app-tile__num">App 03</span><span class="app-tile__title">SQL/NoSQL Builder &amp; DAG ETL</span><span class="app-tile__desc">Generador de consultas y simulador topológico (Kahn).</span></a>
+        <a class="app-tile" href="./apps/04_mlops_streaming.html"><span class="app-tile__num">App 04</span><span class="app-tile__title">Consola MLOps &amp; Streams</span><span class="app-tile__desc">Clúster GPU/workers simulado con ReadableStream y timers.</span></a>
+        <a class="app-tile" href="./apps/05_evaluador_ml_roc.html"><span class="app-tile__num">App 05</span><span class="app-tile__title">Evaluador ML &amp; Curva ROC-AUC</span><span class="app-tile__desc">Slider de umbral en vivo: Matriz de Confusión, Precision, Recall, F1.</span></a>
+        <a class="app-tile" href="./apps/06_redes_neuronales_bpe.html"><span class="app-tile__num">App 06</span><span class="app-tile__title">Redes Neuronales, BPE &amp; Embeddings</span><span class="app-tile__desc">Forward pass interactivo, tokenizador BPE y similitud coseno.</span></a>
+        <a class="app-tile" href="./apps/07_simulador_matematico.html"><span class="app-tile__num">App 07</span><span class="app-tile__title">Simulador 2D/3D, Gradiente &amp; RK4</span><span class="app-tile__desc">Transformaciones lineales, descenso de gradiente, Newton-Raphson y RK4.</span></a>
+        <a class="app-tile" href="./apps/08_iot_buffer_anomalias.html"><span class="app-tile__num">App 08</span><span class="app-tile__title">Dashboard IoT &amp; Anomalías Z-Score</span><span class="app-tile__desc">Buffer circular Float64Array y Z-score móvil en tiempo real.</span></a>
+        <a class="app-tile" href="./apps/09_sector_salud_cohortes.html"><span class="app-tile__num">App 09</span><span class="app-tile__title">Sector Salud &amp; Bioestadística</span><span class="app-tile__desc">Cohortes, biomarcadores, Kaplan-Meier y Forest Plot IC 95%.</span></a>
+        <a class="app-tile" href="./apps/10_sector_privado_ab_bayes.html"><span class="app-tile__num">App 10</span><span class="app-tile__title">Sector Privado &amp; A/B Bayesiano</span><span class="app-tile__desc">Beta-Binomial Monte Carlo, retención por cohortes y Churn.</span></a>
+        <a class="app-tile" href="./apps/11_sector_publico_demografia.html"><span class="app-tile__num">App 11</span><span class="app-tile__title">Sector Público &amp; Demografía</span><span class="app-tile__desc">Pirámide poblacional y mapa coroplético SVG interactivo.</span></a>
+        <a class="app-tile" href="./apps/12_seguridad_pii_equidad.html"><span class="app-tile__num">App 12</span><span class="app-tile__title">Seguridad TI, PII &amp; Equidad IA</span><span class="app-tile__desc">Anonimización SHA-256 (Web Crypto) y auditoría Disparate Impact.</span></a>
+        <a class="app-tile" href="./apps/13_notebook_interactivo.html"><span class="app-tile__num">App 13</span><span class="app-tile__title">Notebook Interactivo &amp; Reportes</span><span class="app-tile__desc">Consola ejecutable JS y exportador HTML/JSON/Print.</span></a>
+      </div>
+    </section>
+
+    <div class="grid grid-2 mb-2">
+      <section class="card" id="reactive-card" data-severity="ok">
+        <h3>Cookbook: Botones con Estado, Debounce &amp; Tarjeta Reactiva</h3>
+        <p class="muted">Simula un pipeline async con <code>aria-busy</code> y cambia el estado semántico <code>data-severity</code>:</p>
+        <div class="btn-row mt-1">
+          <button type="button" class="btn btn--primary" id="btn-async-train">Entrenar Modelo (Async)</button>
+          <button type="button" class="btn btn--danger" id="btn-toggle-sev">Simular Alerta Drift</button>
+          <button type="button" class="btn" id="btn-open-modal">Abrir Modal Accesible</button>
+          <span class="badge" data-tooltip="Precisión = TP / (TP + FP)&#10;Recall = TP / (TP + FN)&#10;F1 = 2·P·R / (P + R)">Tooltip Dinámico</span>
+        </div>
+        <div class="field mt-2">
+          <label for="debounce-input">Búsqueda con <code>debounce(300ms)</code> (simula consulta API)</label>
+          <input id="debounce-input" type="search" placeholder="Escribe un nombre de feature (ej. ingreso_mensual)">
+          <span class="muted" id="debounce-status">Esperando entrada...</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Cookbook: Tabs ARIA &amp; Validación en Tiempo Real</h3>
+        <div id="portal-tabs">
+          <div class="tablist" role="tablist" aria-label="Ejemplos de los lenguajes del PDF">
+            <button role="tab" id="t-js" aria-controls="p-js" aria-selected="true" class="tab-btn">JS ES2026</button>
+            <button role="tab" id="t-py" aria-controls="p-py" aria-selected="false" tabindex="-1" class="tab-btn">Python</button>
+            <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false" tabindex="-1" class="tab-btn">R</button>
+            <button role="tab" id="t-julia" aria-controls="p-julia" aria-selected="false" tabindex="-1" class="tab-btn">Julia</button>
+            <button role="tab" id="t-java" aria-controls="p-java" aria-selected="false" tabindex="-1" class="tab-btn">Java</button>
+            <button role="tab" id="t-scala" aria-controls="p-scala" aria-selected="false" tabindex="-1" class="tab-btn">Scala</button>
+            <button role="tab" id="t-sql" aria-controls="p-sql" aria-selected="false" tabindex="-1" class="tab-btn">SQL</button>
+          </div>
+          <div id="p-js" role="tabpanel" aria-labelledby="t-js"><pre>const auc = rocAuc(yTrue, yScore); // Float64Array</pre></div>
+          <div id="p-py" role="tabpanel" aria-labelledby="t-py" hidden><pre>from sklearn.metrics import roc_auc_score
+auc = roc_auc_score(y_true, y_score)</pre></div>
+          <div id="p-r" role="tabpanel" aria-labelledby="t-r" hidden><pre>library(pROC)
+auc_val &lt;- auc(y_true, y_score)</pre></div>
+          <div id="p-julia" role="tabpanel" aria-labelledby="t-julia" hidden><pre>using DifferentialEquations
+prob = ODEProblem(sir!, [0.99, 0.01, 0.0], (0.0, 80.0), (0.35, 0.10))</pre></div>
+          <div id="p-java" role="tabpanel" aria-labelledby="t-java" hidden><pre>double dot = IntStream.range(0, a.length)
+    .mapToDouble(i -&gt; a[i] * b[i]).sum();</pre></div>
+          <div id="p-scala" role="tabpanel" aria-labelledby="t-scala" hidden><pre>val agg = spark.read.parquet("s3://lake/ventas")
+  .groupBy("region").avg("monto")</pre></div>
+          <div id="p-sql" role="tabpanel" aria-labelledby="t-sql" hidden><pre>SELECT cohorte, AVG(churn) AS tasa FROM clientes GROUP BY cohorte;</pre></div>
+        </div>
+        <form id="hp-form" class="grid grid-2 mt-1" novalidate>
+          <div class="field">
+            <label for="hp-lr">Learning Rate (0.0001 – 1)</label>
+            <input id="hp-lr" type="number" step="0.0001" min="0.0001" max="1" value="0.03" placeholder=" " required>
+            <span class="field__error" id="err-lr"></span>
+          </div>
+          <div class="field">
+            <label for="hp-th">Umbral (0 – 1)</label>
+            <input id="hp-th" type="number" step="0.01" min="0" max="1" value="0.50" placeholder=" " required>
+            <span class="field__error" id="err-th"></span>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="card mb-2">
+      <div class="btn-row" style="justify-content:space-between;">
+        <div>
+          <h3>Cookbook: Tabla Virtual (100,000 filas a 60 FPS en DOM constante)</h3>
+          <p class="muted" style="margin:0;">Solo se renderizan las filas visibles con <code>transform: translateY()</code>.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btn-export-csv">Exportar muestra CSV</button>
+          <button type="button" class="btn" id="btn-export-json">Exportar muestra JSON</button>
+        </div>
+      </div>
+      <div id="virtual-table-host" class="mt-1"></div>
+    </section>
+
+    <section class="card">
+      <h3>Cookbook: Gráfico Interactivo Canvas 2D HiDPI (con Hit-Testing)</h3>
+      <p class="muted" id="canvas-hover-info">Pasa el cursor sobre las barras para inspeccionar el valor exacto.</p>
+      <canvas id="portal-canvas" class="canvas-box" height="220"></canvas>
+    </section>
+  </div>
+
+  <div id="portal-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <h3 id="modal-title">Modal Accesible (ARIA + Escape + Foco)</h3>
+      <p class="muted">Presiona <kbd>Esc</kbd> o haz clic fuera de esta ventana para cerrar. El foco regresará automáticamente al botón que la abrió.</p>
+      <div class="btn-row mt-1">
+        <button type="button" class="btn btn--primary" data-close-modal>Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/apps/portal_cookbook.js"></script>
+</body>
+</html>

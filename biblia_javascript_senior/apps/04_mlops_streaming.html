@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 04 Consola MLOps — esto es un título y aquí se pone (Monitoreo en tiempo real de clúster GPU/workers simulado con ReadableStream, AbortController y logs streaming)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>04 · Consola de Monitoreo MLOps &amp; Clúster (Streams API)</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar">
+      <button type="button" class="btn btn--ok" id="btn-stream-start">Iniciar Stream MLOps</button>
+      <button type="button" class="btn btn--danger" id="btn-stream-stop" disabled>Detener (Abort)</button>
+      <span class="badge" id="stream-state">DETENIDO</span>
+    </section>
+
+    <div class="grid grid-4 mb-2" id="mlops-kpis"></div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h3>Latencia P95 (ms) en Tiempo Real</h3>
+        <canvas id="mlops-canvas" class="canvas-box" height="230"></canvas>
+      </section>
+      <section class="card">
+        <h3>Logs del Stream (<code>ReadableStream.getReader()</code>)</h3>
+        <div class="log-console" id="mlops-logs"></div>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/apps/04_mlops_streaming.js"></script>
+</body>
+</html>

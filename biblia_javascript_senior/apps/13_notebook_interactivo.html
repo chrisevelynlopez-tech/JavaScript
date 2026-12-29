@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 13 Notebook Interactivo — esto es un título y aquí se pone (Notebook JavaScript ejecutable en el navegador con consola segura y exportador a reporte HTML, JSON y PDF Print)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html" class="no-print">← Portal Maestro</a>
+        <h1>13 · Notebook Interactivo JS &amp; Exportador a Reporte</h1>
+      </div>
+      <div class="theme-select no-print"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar no-print">
+      <button type="button" class="btn btn--primary" id="nb-run-all">Ejecutar Todas las Celdas</button>
+      <button type="button" class="btn" id="nb-add">Agregar Celda</button>
+      <button type="button" class="btn" id="nb-export-json">Exportar Notebook (.json)</button>
+      <button type="button" class="btn" id="nb-export-html">Exportar Reporte (.html)</button>
+      <button type="button" class="btn" id="nb-print">Imprimir / PDF</button>
+    </section>
+
+    <div id="nb-cells"></div>
+  </div>
+  <script type="module" src="../js/apps/13_notebook_interactivo.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Estilos compartidos de las 13 aplicaciones de Ingeniería en Ciencia de Datos */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.9rem;
+}
+
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.95rem;
+  color: var(--text);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.app-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.app-tile__num { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+.app-tile__title { font-weight: 700; font-size: 1rem; }
+.app-tile__desc { font-size: 0.83rem; color: var(--text-muted); }
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: flex-end;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.cm-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 0.45rem;
+  align-items: stretch;
+  text-align: center;
+}
+.cm-head { font-weight: 700; font-size: 0.82rem; color: var(--text-muted); display: grid; place-items: center; padding: 0.4rem; }
+.cm-cell {
+  border-radius: 10px;
+  padding: 1rem 0.6rem;
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.cm-cell strong { display: block; font-size: 1.45rem; }
+.cm-cell--tp, .cm-cell--tn { background: color-mix(in srgb, var(--ok) 20%, var(--bg-elev)); border-color: var(--ok); }
+.cm-cell--fp, .cm-cell--fn { background: color-mix(in srgb, var(--danger) 16%, var(--bg-elev)); border-color: var(--danger); }
+
+.log-console {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+  padding: 0.8rem;
+  border-radius: 10px;
+  height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.dag-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.dag-node {
+  min-width: 140px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-size: 0.84rem;
+}
+.dag-node[data-state="running"] { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 18%, var(--bg-elev)); }
+.dag-node[data-state="done"] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--bg-elev)); }
+.dag-node[data-state="error"] { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 18%, var(--bg-elev)); }
+
+.token-strip { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.token-chip {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+}
+
+.heatmap-grid {
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.heatmap-cell {
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.nb-cell {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.85rem;
+  background: var(--bg-elev);
+}
+.nb-cell textarea {
+  width: 100%;
+  min-height: 92px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.86rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem;
+  resize: vertical;
+}
+.nb-output {
+  background: var(--bg-muted);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.5rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.84rem;
+  white-space: pre-wrap;
+}

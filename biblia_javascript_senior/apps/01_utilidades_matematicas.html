@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 01 Utilidades Matemáticas — esto es un título y aquí se pone (Motor de álgebra vectorial, estadística Welford/Kahan y auditoría IEEE-754 en JavaScript puro)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>01 · Matemáticas, Álgebra Vectorial &amp; IEEE-754</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Estadística Descriptiva (Welford + Percentiles)</h2>
+        <div class="field">
+          <label for="stats-input">Muestra numérica separada por comas</label>
+          <textarea id="stats-input" rows="3">12.5, 13.1, 14.2, 14.8, 15.0, 15.3, 16.9, 17.4, 42.0, 14.9, 15.2</textarea>
+        </div>
+        <button type="button" class="btn btn--primary mt-1" id="btn-calc-stats">Calcular Estadísticos</button>
+        <div class="grid grid-4 mt-2" id="stats-kpis"></div>
+      </section>
+
+      <section class="card">
+        <h2>Álgebra Vectorial &amp; Auditoría IEEE-754</h2>
+        <div class="field">
+          <label for="vec-a">Vector A</label>
+          <input id="vec-a" value="0.8, 0.2, 0.5, 0.9">
+        </div>
+        <div class="field mt-1">
+          <label for="vec-b">Vector B</label>
+          <input id="vec-b" value="0.7, 0.3, 0.6, 0.85">
+        </div>
+        <button type="button" class="btn btn--primary mt-1" id="btn-calc-vec">Calcular Producto Punto &amp; Coseno</button>
+        <pre id="vec-out" class="mt-1"></pre>
+        <h3 class="mt-2">Comparación de Suma: Naive vs Kahan (100,000 × 0.1)</h3>
+        <button type="button" class="btn" id="btn-ieee">Ejecutar Prueba IEEE-754</button>
+        <pre id="ieee-out" class="mt-1"></pre>
+      </section>
+    </div>
+  </div>
+  <script type="module">
+    import { initThemeSwitcher } from '../js/core/theme_manager.js';
+    import { summaryStats, dot, normL2, cosineSimilarity, kahanSum, nearlyEqual } from '../js/core/ds_math.js';
+    initThemeSwitcher();
+
+    // #aquí se conecta con HTML5/CSS: parseo de textarea y renderizado KPI
+    const parseNums = (str) => str.split(/[,\s]+/).map(Number).filter(Number.isFinite);
+
+    function runStats() {
+      const vals = parseNums(document.getElementById('stats-input').value);
+      const s = summaryStats(vals);
+      const host = document.getElementById('stats-kpis');
+      const items = [
+        ['n', s.n], ['Media', s.mean.toFixed(3)], ['Mediana', s.median.toFixed(3)],
+        ['Desv. Est.', s.stdSample.toFixed(3)], ['Q1', s.q1.toFixed(3)], ['Q3', s.q3.toFixed(3)],
+        ['IQR', s.iqr.toFixed(3)], ['Lím. Sup.', s.upperFence.toFixed(3)],
+      ];
+      host.innerHTML = items.map(([k, v]) => `<div class="kpi"><div class="kpi__label">${k}</div><div class="kpi__val">${v}</div></div>`).join('');
+    }
+
+    function runVec() {
+      const a = new Float64Array(parseNums(document.getElementById('vec-a').value));
+      const b = new Float64Array(parseNums(document.getElementById('vec-b').value));
+      const len = Math.min(a.length, b.length);
+      const aa = a.subarray(0, len);
+      const bb = b.subarray(0, len);
+      // #aquí se conecta con SQL/Python/API REST: equivalente a np.dot(a, b) y cosine_similarity
+      document.getElementById('vec-out').textContent =
+        `dim = ${len}\nA · B = ${dot(aa, bb).toFixed(6)}\n||A||₂ = ${normL2(aa).toFixed(6)}\n||B||₂ = ${normL2(bb).toFixed(6)}\nSimilitud Coseno = ${cosineSimilarity(aa, bb).toFixed(6)}`;
+    }
+
+    // #aquí va el algoritmo tal: demostración real del error acumulado IEEE-754
+    function runIEEE() {
+      const N = 100_000;
+      const arr = new Float64Array(N).fill(0.1);
+      let naive = 0;
+      for (let i = 0; i < N; i++) naive += arr[i];
+      const kahan = kahanSum(arr);
+      const exact = 10_000;
+      document.getElementById('ieee-out').textContent =
+        `0.1 + 0.2 = ${0.1 + 0.2} (=== 0.3 ? ${0.1 + 0.2 === 0.3}, nearlyEqual ? ${nearlyEqual(0.1 + 0.2, 0.3)})\n` +
+        `Suma naive (100k × 0.1): ${naive.toFixed(12)} | error = ${Math.abs(naive - exact).toExponential(3)}\n` +
+        `Suma Kahan (100k × 0.1): ${kahan.toFixed(12)} | error = ${Math.abs(kahan - exact).toExponential(3)}`;
+    }
+
+    document.getElementById('btn-calc-stats').addEventListener('click', runStats);
+    document.getElementById('btn-calc-vec').addEventListener('click', runVec);
+    document.getElementById('btn-ieee').addEventListener('click', runIEEE);
+    runStats(); runVec(); runIEEE();
+  </script>
+</body>
+</html>

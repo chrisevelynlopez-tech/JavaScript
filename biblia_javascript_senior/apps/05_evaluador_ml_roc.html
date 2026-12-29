@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 05 Evaluador ML ROC-AUC — esto es un título y aquí se pone (Evaluador interactivo de clasificación binaria con slider de umbral, Matriz de Confusión, Precision, Recall, F1 y curva ROC-AUC en vivo)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>05 · Evaluador Interactivo de Machine Learning &amp; ROC-AUC</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="field" style="flex:1;min-width:240px;">
+        <label for="ml-threshold">Umbral de Decisión τ: <strong id="th-val">0.50</strong></label>
+        <input type="range" id="ml-threshold" min="0" max="1" step="0.01" value="0.50">
+      </div>
+      <div class="field" style="flex:1;min-width:220px;">
+        <label for="ml-sep">Separabilidad del Modelo (d'): <strong id="sep-val">1.60</strong></label>
+        <input type="range" id="ml-sep" min="0.2" max="3.5" step="0.1" value="1.6">
+      </div>
+    </section>
+
+    <div class="grid grid-4 mb-2" id="ml-kpis"></div>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h3>Matriz de Confusión (Actualización en Vivo)</h3>
+        <div class="cm-grid mt-1">
+          <div></div><div class="cm-head">Pred = Positivo</div><div class="cm-head">Pred = Negativo</div>
+          <div class="cm-head">Real = Positivo</div>
+          <div class="cm-cell cm-cell--tp"><strong id="cm-tp">0</strong>TP (Verdaderos +)</div>
+          <div class="cm-cell cm-cell--fn"><strong id="cm-fn">0</strong>FN (Falsos -)</div>
+          <div class="cm-head">Real = Negativo</div>
+          <div class="cm-cell cm-cell--fp"><strong id="cm-fp">0</strong>FP (Falsos +)</div>
+          <div class="cm-cell cm-cell--tn"><strong id="cm-tn">0</strong>TN (Verdaderos -)</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Curva ROC (Área AUC por Regla del Trapecio)</h3>
+        <canvas id="roc-canvas" class="canvas-box" height="270"></canvas>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/apps/05_ml_evaluator.js"></script>
+</body>
+</html>

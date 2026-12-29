@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 10 Sector Privado — esto es un título y aquí se pone (Calculadora bayesiana Beta-Binomial de A/B testing, matriz de cohortes de retención y riesgo de Churn)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>10 · Sector Privado &amp; Mercadotecnia: A/B Testing Bayesiano, Cohortes &amp; Churn</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="card mb-2">
+      <h2>A/B Testing Bayesiano (Beta-Binomial Monte Carlo, 8,000 muestras)</h2>
+      <div class="controls-bar">
+        <div class="field"><label>Control Visitas (nA)</label><input id="ab-na" type="number" value="2400"></div>
+        <div class="field"><label>Control Conversiones (kA)</label><input id="ab-ka" type="number" value="210"></div>
+        <div class="field"><label>Variante Visitas (nB)</label><input id="ab-nb" type="number" value="2450"></div>
+        <div class="field"><label>Variante Conversiones (kB)</label><input id="ab-kb" type="number" value="248"></div>
+        <button type="button" class="btn btn--primary" id="ab-run">Calcular Posterior</button>
+      </div>
+      <div class="grid grid-4" id="ab-kpis"></div>
+    </section>
+
+    <section class="card">
+      <h2>Matriz de Retención por Cohortes &amp; Tasa de Churn</h2>
+      <div id="cohort-grid" class="heatmap-grid mt-1"></div>
+    </section>
+  </div>
+  <script type="module" src="../js/apps/10_privado_ab_bayesiano.js"></script>
+</body>
+</html>

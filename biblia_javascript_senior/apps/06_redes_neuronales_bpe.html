@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 06 Redes Neuronales y BPE — esto es un título y aquí se pone (Visualizador de forward pass de red neuronal interactiva, tokenizador BPE y búsqueda por similitud coseno en embeddings)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>06 · Redes Neuronales (Forward Pass), Tokenizador BPE &amp; Embeddings</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <div class="grid grid-2 mb-2">
+      <section class="card">
+        <h2>Forward Pass Interactivo (MLP 2 → 3 → 2 + Softmax)</h2>
+        <div class="controls-bar">
+          <div class="field"><label for="nn-x1">x₁: <span id="nn-x1-v">0.8</span></label><input id="nn-x1" type="range" min="-2" max="2" step="0.1" value="0.8"></div>
+          <div class="field"><label for="nn-x2">x₂: <span id="nn-x2-v">-0.4</span></label><input id="nn-x2" type="range" min="-2" max="2" step="0.1" value="-0.4"></div>
+          <button type="button" class="btn" id="nn-rand">Aleatorizar Pesos</button>
+        </div>
+        <canvas id="nn-canvas" class="canvas-box" height="240"></canvas>
+        <pre id="nn-out" class="mt-1"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Tokenizador BPE Simplificado</h2>
+        <div class="field">
+          <label for="bpe-input">Texto de entrada</label>
+          <textarea id="bpe-input" rows="3">ciencias de datos y modelos de lenguaje grandes en datos reales</textarea>
+        </div>
+        <div class="field mt-1">
+          <label for="bpe-merges">Número de fusiones BPE: <span id="bpe-m-v">8</span></label>
+          <input id="bpe-merges" type="range" min="0" max="20" step="1" value="8">
+        </div>
+        <div class="token-strip" id="bpe-tokens"></div>
+        <p class="muted mt-1" id="bpe-stats"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Búsqueda Semántica por Similitud Coseno sobre Embeddings (4D)</h2>
+      <div class="controls-bar">
+        <div class="field" style="flex:1;">
+          <label for="emb-query">Concepto de consulta</label>
+          <select id="emb-query"></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="emb-table">
+          <thead><tr><th>Concepto</th><th>Dominio</th><th class="num">Similitud Coseno</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="../js/apps/06_dl_nlp_embeddings.js"></script>
+</body>
+</html>

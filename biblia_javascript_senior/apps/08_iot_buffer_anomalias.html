@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 08 Dashboard IoT — esto es un título y aquí se pone (Telemetría de sensores en tiempo real con buffer circular Float64Array y detección de anomalías por Z-score móvil)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>08 · Dashboard IoT: Buffer Circular &amp; Anomalías por Z-Score Móvil</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <section class="controls-bar">
+      <button type="button" class="btn btn--ok" id="iot-toggle">Iniciar Telemetría</button>
+      <button type="button" class="btn btn--danger" id="iot-spike">Inyectar Pico Anómalo</button>
+      <div class="field"><label>Ventana Móvil W</label><input id="iot-win" type="number" min="5" max="40" value="20" style="width:90px;"></div>
+      <div class="field"><label>Umbral |Z|</label><input id="iot-z" type="number" min="1.5" max="4" step="0.1" value="2.5" style="width:90px;"></div>
+    </section>
+
+    <div class="grid grid-4 mb-2" id="iot-kpis"></div>
+    <section class="card">
+      <h3>Serie Temporal en Memoria Fija (Ring Buffer <code>Float64Array(100)</code> — Cero Fugas GC)</h3>
+      <canvas id="iot-canvas" class="canvas-box" height="270"></canvas>
+    </section>
+  </div>
+  <script type="module" src="../js/apps/08_iot_anomaly.js"></script>
+</body>
+</html>

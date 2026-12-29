@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App 12 Seguridad PII y Equidad — esto es un título y aquí se pone (Anonimización de datos personales PII en cliente con SHA-256 Web Crypto y auditoría de equidad Disparate Impact)</title>
+  <link rel="stylesheet" href="../css/00_sistema_diseno_js.css">
+  <link rel="stylesheet" href="../css/apps.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <a href="../index.html">← Portal Maestro</a>
+        <h1>12 · Seguridad TI, Anonimización PII &amp; Auditoría de Equidad (Disparate Impact)</h1>
+      </div>
+      <div class="theme-select"><select data-theme-switcher aria-label="Temática"></select></div>
+    </header>
+
+    <div class="grid grid-2">
+      <section class="card">
+        <h2>Anonimización PII en Cliente (Regex + SHA-256 Web Crypto API)</h2>
+        <div class="field">
+          <label for="pii-input">Texto con posibles datos sensibles</label>
+          <textarea id="pii-input" rows="4">Paciente: Ana López, correo ana.lopez@ejemplo.mx, tel 55-1234-5678, CURP LOPA900101HDFRRR09</textarea>
+        </div>
+        <button type="button" class="btn btn--primary mt-1" id="btn-pii">Enmascarar &amp; Hash SHA-256</button>
+        <pre id="pii-out" class="mt-1"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Auditoría de Equidad Algorítmica (Regla del 80% / Disparate Impact)</h2>
+        <div class="controls-bar">
+          <div class="field"><label>Aprobación Grupo Privilegiado (%)</label><input id="eq-priv" type="number" min="1" max="100" value="72"></div>
+          <div class="field"><label>Aprobación Grupo Protegido (%)</label><input id="eq-prot" type="number" min="0" max="100" value="54"></div>
+        </div>
+        <div class="grid grid-2" id="eq-kpis"></div>
+        <p class="muted mt-1">DI = P(Ŷ=1 | protegido) / P(Ŷ=1 | privilegiado). Si DI &lt; 0.80, existe indicio de sesgo adverso (EEOC four-fifths rule).</p>
+      </section>
+    </div>
+  </div>
+  <script type="module" src="../js/apps/12_seguridad_pii_equidad.js"></script>
+</body>
+</html>
